@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MONSPREAD. — Catalogue & Sélection 2026</title>
+    <!-- Chargement de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Polices Google Fonts : Inter (sans-serif) & JetBrains Mono (monospace) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        // Configuration personnalisée de Tailwind
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        bgMain: '#0a0a0a',
+                        bgCard: '#121212',
+                        borderSubtle: '#242424',
+                        accentBlue: '#3b82f6',
+                        accentRed: '#ef4444',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Styles globaux & scrollbar minimaliste */
+        body {
+            background-color: #0a0a0a;
+            color: #f5f5f5;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Personnalisation du select de tri */
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='7 15 12 20 17 15'%3e%3c/polyline%3e%3cpolyline points='7 9 12 4 17 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 0.75rem center;
+            background-size: 1rem;
+        }
+
+        /* Effet de lissage pour les transitions */
+        .card-hover {
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+        .card-hover:hover {
+            border-color: #3f3f46;
+            transform: translateY(-2px);
+        }
+
+        /* Scrollbar fine */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #242424;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3f3f46;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans selection:bg-accentBlue selection:text-white">
+
+    <!-- ==========================================
+         1. HEADER STICKY
+         ========================================== -->
+    <header class="sticky top-0 z-40 bg-bgMain/90 backdrop-blur-md border-b border-borderSubtle">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" onclick="resetFilters(); return false;" class="text-xl sm:text-2xl font-black tracking-tight text-white flex items-baseline">
+                MONSPREAD<span class="text-accentBlue ml-0.5">.</span>
+            </a>
+
+            <!-- Bouton MENU -->
+            <button id="menuBtn" aria-label="Ouvrir le menu" class="px-4 py-1.5 border border-borderSubtle bg-bgCard hover:border-neutral-500 text-xs font-mono font-semibold tracking-widest uppercase text-neutral-200 transition-colors">
+                MENU
+            </button>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         CONTENU PRINCIPAL
+         ========================================== -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 pt-8 pb-16">
+
+        <!-- 2. SECTION HERO / INTRO -->
+        <section class="mb-8">
+            <p class="font-mono text-[11px] sm:text-xs tracking-[0.2em] text-neutral-400 uppercase mb-2">
+                ÉDITION 2026 &mdash; ACCÈS LIMITÉ
+            </p>
+            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white flex items-center gap-3 mb-5">
+                Meilleure Sélection
+                <!-- Étoile rouge -->
+                <svg class="w-7 h-7 sm:w-9 sm:h-9 text-accentRed shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+            </h1>
+
+            <!-- Bandeau d'alerte encadré en rouge -->
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-2 border border-accentRed/70 bg-accentRed/10 text-accentRed font-mono text-xs sm:text-sm rounded-sm">
+                <span aria-hidden="true" class="text-sm leading-none">⚠</span>
+                <span>Liens parfois supprimés ou en rupture</span>
+            </div>
+        </section>
+
+        <!-- Ligne de séparation pointillée -->
+        <div class="border-t border-dashed border-borderSubtle my-8"></div>
+
+        <!-- 3. GRILLE DE LIENS / RÉSEAUX (4 cartes) -->
+        <section id="reseaux" class="mb-10">
+            <div class="grid grid-cols-4 gap-2.5 sm:gap-4">
+                <!-- Carte TikTok -->
+                <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="bg-bgCard border border-borderSubtle hover:border-neutral-500 p-3 sm:p-5 flex flex-col items-center justify-center gap-2.5 sm:gap-3 transition-colors group">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 bg-white text-black rounded-sm flex items-center justify-center group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6 sm:w-7 sm:h-7" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                        </svg>
+                    </div>
+                    <span class="font-mono text-[10px] sm:text-xs font-semibold tracking-wider text-neutral-300 uppercase">TIKTOK</span>
+                </a>
+
+                <!-- Carte Telegram -->
+                <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="bg-bgCard border border-borderSubtle hover:border-neutral-500 p-3 sm:p-5 flex flex-col items-center justify-center gap-2.5 sm:gap-3 transition-colors group">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 bg-white text-black rounded-full flex items-center justify-center group-hover:scale-105 transition-transform">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6 -ml-0.5" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                        </svg>
+                    </div>
+                    <span class="font-mono text-[10px] sm:text-xs font-semibold tracking-wider text-neutral-300 uppercase">TELEGRAM</span>
+                </a>
+
+                <!-- Carte Discord -->
+                <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="bg-bgCard border border-borderSubtle hover:border-neutral-500 p-3 sm:p-5 flex flex-col items-center justify-center gap-2.5 sm:gap-3 transition-colors group">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 bg-neutral-900 border border-neutral-700 text-white rounded-sm flex items-center justify-center group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6 sm:w-7 sm:h-7" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                        </svg>
+                    </div>
+                    <span class="font-mono text-[10px] sm:text-xs font-semibold tracking-wider text-neutral-300 uppercase">DISCORD</span>
+                </a>
+
+                <!-- Carte Lien Principal / Agent -->
+                <a href="https://example.com" target="_blank" rel="noopener noreferrer" class="bg-bgCard border border-borderSubtle hover:border-neutral-500 p-3 sm:p-5 flex flex-col items-center justify-center gap-2.5 sm:gap-3 transition-colors group">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 bg-white text-black rounded-sm flex items-center justify-center group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6 sm:w-7 sm:h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+                            <path d="M3 6h18"/>
+                            <path d="M16 10a4 4 0 0 1-8 0"/>
+                        </svg>
+                    </div>
+                    <span class="font-mono text-[10px] sm:text-xs font-semibold tracking-wider text-neutral-300 uppercase">BOUTIQUE</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- 4. BARRE DE RECHERCHE ET DE TRI -->
+        <section class="mb-8 flex flex-col sm:flex-row gap-3">
+            <!-- Champ de recherche -->
+            <div class="relative flex-grow">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Rechercher..." 
+                    class="w-full h-11 sm:h-12 px-4 bg-bgCard border border-borderSubtle focus:border-accentBlue focus:outline-none text-sm font-mono text-white placeholder-neutral-500 transition-colors"
+                >
+                <button id="clearSearch" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-neutral-500 hover:text-white font-mono text-xs p-1">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Menu déroulant de tri -->
+            <div class="w-full sm:w-52 shrink-0">
+                <select 
+                    id="sortSelect" 
+                    class="w-full h-11 sm:h-12 pl-4 pr-10 bg-bgCard border border-borderSubtle focus:border-accentBlue focus:outline-none text-sm font-mono text-neutral-200 cursor-pointer transition-colors"
+                >
+                    <option value="recent">Plus récent</option>
+                    <option value="price-asc">Prix croissant</option>
+                    <option value="price-desc">Prix décroissant</option>
+                    <option value="name-asc">Nom (A-Z)</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Filtre de catégorie actif (indicateur dynamique) -->
+        <div id="activeCategoryBar" class="hidden mb-6 flex items-center justify-between bg-bgCard border border-borderSubtle px-3 py-2 text-xs font-mono">
+            <span class="text-neutral-400">Catégorie : <strong id="activeCategoryName" class="text-white"></strong></span>
+            <button onclick="setCategory('Toutes')" class="text-accentBlue hover:underline">Réinitialiser</button>
+        </div>
+
+        <!-- 5. SECTION CATALOGUE ("ARTICLES" / "Catalogue") -->
+        <section id="catalogue">
+            <!-- En-tête de section avec ligne blanche -->
+            <div class="flex items-end justify-between border-b-2 border-white pb-2.5 mb-6">
+                <h2 class="text-xl sm:text-2xl font-black tracking-tight text-white uppercase">
+                    ARTICLES
+                </h2>
+                <span class="font-mono text-xs sm:text-sm text-neutral-400">
+                    Catalogue (<span id="articleCount">0</span>)
+                </span>
+            </div>
+
+            <!-- Grille Responsive des Articles -->
+            <div id="articlesGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+                <!-- Les cartes sont injectées dynamiquement par JavaScript -->
+            </div>
+
+            <!-- Message si aucun résultat -->
+            <div id="emptyState" class="hidden text-center py-16 border border-dashed border-borderSubtle bg-bgCard/50">
+                <p class="font-mono text-sm text-neutral-400 mb-3">Aucun article ne correspond à votre recherche.</p>
+                <button onclick="resetFilters()" class="px-4 py-2 border border-borderSubtle hover:border-white text-xs font-mono uppercase text-white transition-colors">
+                    Voir tous les articles
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer minimaliste -->
+    <footer class="border-t border-borderSubtle py-8 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-neutral-500">
+            <p>&copy; 2026 MONSPREAD. &mdash; Tous droits réservés.</p>
+            <p>Hébergé sur GitHub Pages</p>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         TIROIR / MENU LATÉRAL
+         ========================================== -->
+    <div id="drawerBackdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-200"></div>
+    <aside id="menuDrawer" class="fixed top-0 right-0 h-full w-80 max-w-[85vw] bg-bgMain border-l border-borderSubtle z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="h-16 px-5 border-b border-borderSubtle flex items-center justify-between">
+            <span class="font-mono text-xs font-semibold tracking-widest uppercase text-neutral-400">Navigation</span>
+            <button id="closeMenuBtn" class="w-8 h-8 border border-borderSubtle flex items-center justify-center text-neutral-300 hover:border-white hover:text-white transition-colors">
+                ✕
+            </button>
+        </div>
+
+        <div class="p-5 overflow-y-auto flex-grow space-y-6">
+            <!-- Liens principaux -->
+            <nav class="space-y-2">
+                <a href="#catalogue" onclick="closeDrawer()" class="block px-3 py-2.5 bg-bgCard border border-borderSubtle hover:border-accentBlue text-sm font-medium text-white transition-colors">
+                    Catalogue
+                </a>
+                <a href="#reseaux" onclick="closeDrawer()" class="block px-3 py-2.5 bg-bgCard border border-borderSubtle hover:border-accentBlue text-sm font-medium text-white transition-colors">
+                    Réseaux & Liens
+                </a>
+            </nav>
+
+            <!-- Filtre par Catégories -->
+            <div>
+                <h3 class="font-mono text-[11px] tracking-widest uppercase text-neutral-500 mb-3">Catégories</h3>
+                <div id="drawerCategories" class="flex flex-wrap gap-2">
+                    <!-- Boutons de catégories injectés dynamiquement -->
+                </div>
+            </div>
+
+            <!-- Mode Admin Local (Ajout d'article temporaire / test) -->
+            <div class="pt-4 border-t border-borderSubtle">
+                <button id="toggleAdminBtn" class="w-full py-2.5 border border-dashed border-borderSubtle hover:border-accentBlue text-xs font-mono text-neutral-300 hover:text-white uppercase transition-colors flex items-center justify-center gap-2">
+                    <span>+ Ajouter un article (Local)</span>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ==========================================
+         MODALE DÉTAILS D'UN ARTICLE
+         ========================================== -->
+    <div id="articleModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-bgCard border border-borderSubtle w-full max-w-lg max-h-[90vh] overflow-y-auto relative shadow-2xl">
+            <button id="closeModalBtn" aria-label="Fermer" class="absolute top-3 right-3 z-10 w-8 h-8 bg-bgMain/80 border border-borderSubtle text-white hover:border-white flex items-center justify-center text-sm transition-colors">
+                ✕
+            </button>
+            
+            <!-- Image -->
+            <div class="aspect-square w-full bg-neutral-900 border-b border-borderSubtle overflow-hidden">
+                <img id="modalImage" src="" alt="" class="w-full h-full object-cover">
+            </div>
+
+            <!-- Infos -->
+            <div class="p-5 sm:p-6 space-y-4">
+                <div class="flex items-start justify-between gap-4">
+                    <div>
+                        <span id="modalCategory" class="inline-block font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 border border-borderSubtle text-neutral-400 mb-2"></span>
+                        <h3 id="modalTitle" class="text-xl font-bold text-white leading-tight"></h3>
+                    </div>
+                    <div id="modalPrice" class="font-mono text-lg font-bold text-white shrink-0"></div>
+                </div>
+
+                <p id="modalDescription" class="text-sm text-neutral-400 leading-relaxed"></p>
+
+                <div class="pt-3 flex items-center gap-3">
+                    <a id="modalLink" href="#" target="_blank" rel="noopener noreferrer" class="flex-grow h-11 bg-accentBlue hover:bg-blue-600 text-white font-mono text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors">
+                        <span>Ouvrir le lien</span>
+                        <span>→</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MODALE ADMIN LOCAL (AJOUT D'ARTICLE)
+         ========================================== -->
+    <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-bgCard border border-borderSubtle w-full max-w-md p-6 relative">
+            <div class="flex items-center justify-between mb-5 border-b border-borderSubtle pb-3">
+                <h3 class="font-mono text-sm font-bold uppercase tracking-wider text-white">Nouvel article (Local)</h3>
+                <button id="closeAdminModalBtn" class="text-neutral-400 hover:text-white">✕</button>
+            </div>
+            
+            <form id="adminForm" class="space-y-4">
+                <div>
+                    <label class="block font-mono text-[11px] uppercase text-neutral-400 mb-1">Titre *</label>
+                    <input type="text" id="newTitle" required placeholder="Ex: Veste Zip Noire" class="w-full h-10 px-3 bg-bgMain border border-borderSubtle focus:border-accentBlue focus:outline-none text-sm text-white">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-mono text-[11px] uppercase text-neutral-400 mb-1">Prix (€) *</label>
+                        <input type="number" step="0.01" id="newPrice" required placeholder="29.00" class="w-full h-10 px-3 bg-bgMain border border-borderSubtle focus:border-accentBlue focus:outline-none text-sm font-mono text-white">
+                    </div>
+                    <div>
+                        <label class="block font-mono text-[11px] uppercase text-neutral-400 mb-1">Catégorie *</label>
+                        <input type="text" id="newCategory" required placeholder="Vestes" class="w-full h-10 px-3 bg-bgMain border border-borderSubtle focus:border-accentBlue focus:outline-none text-sm text-white">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-mono text-[11px] uppercase text-neutral-400 mb-1">Lien externe *</label>
+                    <input type="url" id="newLink" required placeholder="https://..." class="w-full h-10 px-3 bg-bgMain border border-borderSubtle focus:border-accentBlue focus:outline-none text-sm text-white">
+                </div>
+                <div>
+                    <label class="block font-mono text-[11px] uppercase text-neutral-400 mb-1">URL Image (optionnel)</label>
+                    <input type="url" id="newImage" placeholder="Laisser vide pour un visuel auto" class="w-full h-10 px-3 bg-bgMain border border-borderSubtle focus:border-accentBlue focus:outline-none text-sm text-white">
+                </div>
+                <button type="submit" class="w-full h-11 bg-white text-black hover:bg-neutral-200 font-mono text-xs font-bold uppercase tracking-wider transition-colors">
+                    Ajouter au catalogue
+                </button>
+            </form>
+            <p class="text-[11px] font-mono text-neutral-500 mt-4 leading-relaxed">
+                Note : Cet ajout est temporaire (session locale). Pour publier sur GitHub Pages, modifiez directement le tableau <code class="text-neutral-300">const ARTICLES</code> dans le fichier HTML.
+            </p>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         SCRIPT & DONNÉES DU CATALOGUE
+         ========================================== -->
+    <script>
+        /**
+         * =========================================================================
+         * 1. DONNÉES DES ARTICLES (À MODIFIER FACILEMENT POUR GITHUB PAGES)
+         * =========================================================================
+         * Pour ajouter un article, copiez un bloc { ... } et modifiez les valeurs.
+         * - date : format "AAAA-MM-JJ" (utilisé pour le tri "Plus récent")
+         * - price : nombre décimal (ex: 19.00)
+         * - image : URL de votre photo (ou utilisez le générateur placehold.co)
+         */
+        const ARTICLES = [
+            {
+                id: 1,
+                title: "Pantalon Gris Tech",
+                price: 19.00,
+                category: "Pantalons",
+                date: "2026-12-20",
+                image: "https://placehold.co/600x600/18181b/e4e4e7?text=PANTALON%0AGRIS+TECH",
+                link: "https://example.com/item-1",
+                description: "Coupe ajustée en tissu technique léger et respirant. Finitions soignées avec poches zippées."
+            },
+            {
+                id: 2,
+                title: "T-shirt Running Bordeaux",
+                price: 11.00,
+                category: "T-shirts",
+                date: "2026-12-19",
+                image: "https://placehold.co/600x600/4c1d24/f3e8ff?text=T-SHIRT%0ABORDEAUX",
+                link: "https://example.com/item-2",
+                description: "T-shirt de sport imprimé dans le dos, matière dry-fit idéale pour l'entraînement ou le style streetwear."
+            },
+            {
+                id: 3,
+                title: "Veste Bleu Cobalt",
+                price: 28.50,
+                category: "Vestes",
+                date: "2026-12-18",
+                image: "https://placehold.co/600x600/1d4ed8/eff6ff?text=VESTE%0ACOBALT",
+                link: "https://example.com/item-3",
+                description: "Coupe-vent léger déperlant couleur bleu cobalt. Capuche réglable et zip intégral."
+            },
+            {
+                id: 4,
+                title: "Short Noir Sport",
+                price: 13.00,
+                category: "Shorts",
+                date: "2026-12-17",
+                image: "https://placehold.co/600x600/171717/a3a3a3?text=SHORT%0ANOIR+SPORT",
+                link: "https://example.com/item-4",
+                description: "Short en mesh respirant avec taille élastiquée et cordon de serrage interne."
+            },
+            {
+                id: 5,
+                title: "Hoodie Minimaliste Gris",
+                price: 32.00,
+                category: "Hoodies",
+                date: "2026-12-15",
+                image: "https://placehold.co/600x600/27272a/fafafa?text=HOODIE%0AMINIMALISTE",
+                link: "https://example.com/item-5",
+                description: "Sweat à capuche épais 420gsm, coupe boxy oversize et coton gratté à l'intérieur."
+            },
+            {
+                id: 6,
+                title: "Cargo Noir Multi-Poches",
+                price: 24.00,
+                category: "Pantalons",
+                date: "2026-12-14",
+                image: "https://placehold.co/600x600/0f172a/cbd5e1?text=CARGO%0ANOIR",
+                link: "https://example.com/item-6",
+                description: "Pantalon cargo ample en coton résistant avec 6 poches fonctionnelles et liens aux chevilles."
+            },
+            {
+                id: 7,
+                title: "Casquette Nylon Slate",
+                price: 8.50,
+                category: "Accessoires",
+                date: "2026-12-12",
+                image: "https://placehold.co/600x600/334155/f1f5f9?text=CASQUETTE%0ANYLON",
+                link: "https://example.com/item-7",
+                description: "Casquette 6 panneaux en nylon déperlant avec sangle ajustable à l'arrière."
+            },
+            {
+                id: 8,
+                title: "Sacoche Bandoulière Noire",
+                price: 14.90,
+                category: "Accessoires",
+                date: "2026-12-10",
+                image: "https://placehold.co/600x600/1c1917/d6d3d1?text=SACOCHE%0ANOIRE",
+                link: "https://example.com/item-8",
+                description: "Sacoche compacte du quotidien, double compartiment zippé et sangle robuste."
+            },
+            {
+                id: 9,
+                title: "T-shirt Oversize Blanc",
+                price: 12.00,
+                category: "T-shirts",
+                date: "2026-12-08",
+                image: "https://placehold.co/600x600/e5e5e5/171717?text=T-SHIRT%0ABLANCHE",
+                link: "https://example.com/item-9",
+                description: "T-shirt basique lourd 260gsm, col rond épais et tombé droit."
+            },
+            {
+                id: 10,
+                title: "Polaire Zip Olive",
+                price: 29.00,
+                category: "Vestes",
+                date: "2026-12-05",
+                image: "https://placehold.co/600x600/2e3b2e/dcfce7?text=POLAIRE%0AOLIVE",
+                link: "https://example.com/item-10",
+                description: "Veste polaire chaude demi-zip couleur vert olive avec poche poitrine contrastée."
+            }
+        ];
+
+        // =========================================================================
+        // 2. ÉTAT DE L'APPLICATION & ÉLÉMENTS DOM
+        // =========================================================================
+        let state = {
+            search: '',
+            sort: 'recent',
+            category: 'Toutes'
+        };
+
+        const articlesGrid = document.getElementById('articlesGrid');
+        const emptyState = document.getElementById('emptyState');
+        const articleCount = document.getElementById('articleCount');
+        const searchInput = document.getElementById('searchInput');
+        const clearSearch = document.getElementById('clearSearch');
+        const sortSelect = document.getElementById('sortSelect');
+        const activeCategoryBar = document.getElementById('activeCategoryBar');
+        const activeCategoryName = document.getElementById('activeCategoryName');
+        const drawerCategories = document.getElementById('drawerCategories');
+
+        // =========================================================================
+        // 3. RENDU DU CATALOGUE
+        // =========================================================================
+        function formatPrice(price) {
+            return Number(price).toFixed(2) + ' €';
+        }
+
+        function renderCategories() {
+            const categories = ['Toutes', ...new Set(ARTICLES.map(item => item.category))];
+            drawerCategories.innerHTML = categories.map(cat => {
+                const isActive = state.category === cat;
+                return `
+                    <button 
+                        onclick="setCategory('${cat.replace(/'/g, "\\'")}'); closeDrawer();"
+                        class="px-3 py-1.5 text-xs font-mono border transition-colors ${
+                            isActive 
+                            ? 'bg-accentBlue border-accentBlue text-white font-semibold' 
+                            : 'bg-bgCard border-borderSubtle text-neutral-300 hover:border-white'
+                        }"
+                    >
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function getFilteredAndSortedArticles() {
+            const query = state.search.trim().toLowerCase();
+
+            // Filtrage
+            let filtered = ARTICLES.filter(item => {
+                const matchesCategory = state.category === 'Toutes' || item.category === state.category;
+                const matchesSearch = !query || 
+                    item.title.toLowerCase().includes(query) || 
+                    item.category.toLowerCase().includes(query);
+                return matchesCategory && matchesSearch;
+            });
+
+            // Tri
+            filtered.sort((a, b) => {
+                switch (state.sort) {
+                    case 'price-asc': return a.price - b.price;
+                    case 'price-desc': return b.price - a.price;
+                    case 'name-asc': return a.title.localeCompare(b.title, 'fr');
+                    case 'recent':
+                    default:
+                        return new Date(b.date) - new Date(a.date);
+                }
+            });
+
+            return filtered;
+        }
+
+        function renderArticles() {
+            const items = getFilteredAndSortedArticles();
+            articleCount.textContent = items.length;
+
+            // Indicateur de catégorie active
+            if (state.category !== 'Toutes') {
+                activeCategoryBar.classList.remove('hidden');
+                activeCategoryName.textContent = state.category;
+            } else {
+                activeCategoryBar.classList.add('hidden');
+            }
+
+            if (items.length === 0) {
+                articlesGrid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            articlesGrid.innerHTML = items.map(item => `
+                <article 
+                    onclick="openArticleModal(${item.id})"
+                    class="bg-bgCard border border-borderSubtle card-hover cursor-pointer flex flex-col overflow-hidden group"
+                >
+                    <!-- Image carrée -->
+                    <div class="aspect-square w-full bg-neutral-900 overflow-hidden border-b border-borderSubtle">
+                        <img 
+                            src="${item.image}" 
+                            alt="${item.title}" 
+                            loading="lazy"
+                            onerror="this.src='https://placehold.co/600x600/18181b/52525b?text=IMAGE'"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        >
+                    </div>
+
+                    <!-- Détails de la carte -->
+                    <div class="p-3 sm:p-4 flex flex-col flex-grow justify-between gap-3">
+                        <h3 class="text-sm sm:text-base font-medium text-neutral-100 leading-snug line-clamp-2">
+                            ${item.title}
+                        </h3>
+                        <div class="flex items-center justify-between pt-1">
+                            <span class="font-mono text-sm sm:text-base font-bold text-white">
+                                ${formatPrice(item.price)}
+                            </span>
+                            <span class="text-accentBlue font-mono text-base sm:text-lg transform group-hover:translate-x-1 transition-transform">
+                                →
+                            </span>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // =========================================================================
+        // 4. INTERACTIONS (RECHERCHE, TRI, CATÉGORIES)
+        // =========================================================================
+        searchInput.addEventListener('input', (e) => {
+            state.search = e.target.value;
+            clearSearch.classList.toggle('hidden', !state.search);
+            renderArticles();
+        });
+
+        clearSearch.addEventListener('click', () => {
+            state.search = '';
+            searchInput.value = '';
+            clearSearch.classList.add('hidden');
+            searchInput.focus();
+            renderArticles();
+        });
+
+        sortSelect.addEventListener('change', (e) => {
+            state.sort = e.target.value;
+            renderArticles();
+        });
+
+        function setCategory(cat) {
+            state.category = cat;
+            renderCategories();
+            renderArticles();
+        }
+
+        function resetFilters() {
+            state.search = '';
+            state.sort = 'recent';
+            state.category = 'Toutes';
+            searchInput.value = '';
+            sortSelect.value = 'recent';
+            clearSearch.classList.add('hidden');
+            renderCategories();
+            renderArticles();
+        }
+
+        // =========================================================================
+        // 5. MENU LATÉRAL (DRAWER)
+        // =========================================================================
+        const menuBtn = document.getElementById('menuBtn');
+        const closeMenuBtn = document.getElementById('closeMenuBtn');
+        const menuDrawer = document.getElementById('menuDrawer');
+        const drawerBackdrop = document.getElementById('drawerBackdrop');
+
+        function openDrawer() {
+            drawerBackdrop.classList.remove('hidden');
+            // Petit délai pour déclencher la transition CSS
+            requestAnimationFrame(() => {
+                drawerBackdrop.classList.remove('opacity-0');
+                menuDrawer.classList.remove('translate-x-full');
+            });
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDrawer() {
+            drawerBackdrop.classList.add('opacity-0');
+            menuDrawer.classList.add('translate-x-full');
+            setTimeout(() => {
+                drawerBackdrop.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+        menuBtn.addEventListener('click', openDrawer);
+        closeMenuBtn.addEventListener('click', closeDrawer);
+        drawerBackdrop.addEventListener('click', closeDrawer);
+
+        // =========================================================================
+        // 6. MODALE DÉTAILS ARTICLE
+        // =========================================================================
+        const articleModal = document.getElementById('articleModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+
+        function openArticleModal(id) {
+            const item = ARTICLES.find(a => a.id === id);
+            if (!item) return;
+
+            document.getElementById('modalImage').src = item.image;
+            document.getElementById('modalImage').alt = item.title;
+            document.getElementById('modalCategory').textContent = item.category;
+            document.getElementById('modalTitle').textContent = item.title;
+            document.getElementById('modalPrice').textContent = formatPrice(item.price);
+            document.getElementById('modalDescription').textContent = item.description || "Aucune description supplémentaire.";
+            document.getElementById('modalLink').href = item.link;
+
+            articleModal.classList.remove('hidden');
+            articleModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeArticleModal() {
+            articleModal.classList.add('hidden');
+            articleModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        closeModalBtn.addEventListener('click', closeArticleModal);
+        articleModal.addEventListener('click', (e) => {
+            if (e.target === articleModal) closeArticleModal();
+        });
+
+        // =========================================================================
+        // 7. MODALE ADMIN LOCAL (AJOUT D'ARTICLE)
+        // =========================================================================
+        const adminModal = document.getElementById('adminModal');
+        const toggleAdminBtn = document.getElementById('toggleAdminBtn');
+        const closeAdminModalBtn = document.getElementById('closeAdminModalBtn');
+        const adminForm = document.getElementById('adminForm');
+
+        toggleAdminBtn.addEventListener('click', () => {
+            closeDrawer();
+            setTimeout(() => {
+                adminModal.classList.remove('hidden');
+                adminModal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            }, 250);
+        });
+
+        function closeAdminModal() {
+            adminModal.classList.add('hidden');
+            adminModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        closeAdminModalBtn.addEventListener('click', closeAdminModal);
+        adminModal.addEventListener('click', (e) => {
+            if (e.target === adminModal) closeAdminModal();
+        });
+
+        adminForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const title = document.getElementById('newTitle').value.trim();
+            const price = parseFloat(document.getElementById('newPrice').value);
+            const category = document.getElementById('newCategory').value.trim();
+            const link = document.getElementById('newLink').value.trim();
+            const customImg = document.getElementById('newImage').value.trim();
+
+            const newArticle = {
+                id: Date.now(),
+                title,
+                price: isNaN(price) ? 0 : price,
+                category,
+                date: new Date().toISOString().split('T')[0],
+                image: customImg || `https://placehold.co/600x600/18181b/e4e4e7?text=${encodeURIComponent(title.toUpperCase())}`,
+                link,
+                description: "Article ajouté localement."
+            };
+
+            ARTICLES.unshift(newArticle);
+            adminForm.reset();
+            closeAdminModal();
+            resetFilters();
+        });
+
+        // Initialisation au chargement
+        renderCategories();
+        renderArticles();
+    </script>
+</body>
+</html>
